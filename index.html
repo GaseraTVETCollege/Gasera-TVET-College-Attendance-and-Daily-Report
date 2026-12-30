@@ -81,7 +81,7 @@
 </div>
 
 <script>
-    const SCRIPT_URL = "https://google.com";
+    const SCRIPT_URL = " const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzQGU0b3cTLXw81B7z9TYe81vEXQA5JZiOZOn3OeJnA_EEcHU6Q-qxuLdHzkMLStK9M5Q/exec"
 
     window.onload = renderTable;
 
@@ -105,7 +105,7 @@
                 function(pos) {
                     var lat = pos.coords.latitude.toFixed(6);
                     var lon = pos.coords.longitude.toFixed(6);
-                    var mapLink = "https://google.com" + lat + "," + lon;
+                    var mapLink ="https://google.com" + lat + "," + lon;
                     storeData(maqaa, kutaa, haala, yeroo, gabaasa, lat + ", " + lon, mapLink);
                 },
                 function() {

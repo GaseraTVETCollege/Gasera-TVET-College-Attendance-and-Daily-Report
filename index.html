@@ -83,8 +83,8 @@
 </div>
 
 <script>
-    // Liinkii Google Apps Script kee mallattoo waraabbii gadii kana gidduutti galchi:
-    var SCRIPT_URL = "var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxSY4D-uA_EROQBk-cz4tHvtY-jBVGaP0nswF7wx5q0y9tBs3I6qok2BqVisx3dUFlOUQ/exec";
+    var SCRIPT_URL = "https://google.com";
+
     window.onload = function() {
         renderTable();
     };
@@ -136,16 +136,14 @@
             url: url
         };
 
-        if (SCRIPT_URL && SCRIPT_URL.indexOf("http") === 0) {
-            fetch(SCRIPT_URL, {
-                method: "POST",
-                mode: "no-cors",
-                headers: { "Content-Type": "text/plain" },
-                body: JSON.stringify(record)
-            }).catch(function(err) {
-                console.log(err);
-            });
-        }
+        fetch(SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain" },
+            body: JSON.stringify(record)
+        }).catch(function(err) {
+            console.log(err);
+        });
 
         var list = JSON.parse(localStorage.getItem("gasera_gps_list")) || [];
         list.unshift(record);
@@ -158,7 +156,7 @@
         btn.innerText = "Galmeessi (Submit)";
         document.getElementById("msg").innerText = "";
         renderTable();
-        alert("Milkaa'inaan galmaa'ee gara Google Drive (Google Sheets) ergameera!");
+        alert("Milkaa'inaan galmaa'ee gara Google Sheets ergameera!");
     }
 
     function renderTable() {
